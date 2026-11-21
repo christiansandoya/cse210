@@ -30,7 +30,19 @@ public class Word
     {
         if (_isHidden)
         {
-            return new string('_', _text.Length);
+            string hiddenText = "";
+            foreach (char c in _text)
+            {
+                if (char.IsLetter(c))
+                {
+                    hiddenText += "_";
+                }
+                else
+                {
+                    hiddenText += c;
+                }
+            }
+            return hiddenText;
         }
         return _text;
     }

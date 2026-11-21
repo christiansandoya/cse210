@@ -27,10 +27,14 @@ public class Scripture
     {
         Random random = new Random();
 
-        for (int i = 0; i < numberToHide; i++)
+        for (int i = 0; i < numberToHide && !IsCompletelyHidden();)
         {
             int index = random.Next(_words.Count);
-            _words[index].Hide();
+            if (!_words[index].IsHidden())
+            {
+                _words[index].Hide();
+                i++;
+            }
         }
     }
 
