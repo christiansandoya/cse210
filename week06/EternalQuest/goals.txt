@@ -1,0 +1,2 @@
+100
+SimpleGoal:Read a book|Finished to read a book before the end of year|100|True
