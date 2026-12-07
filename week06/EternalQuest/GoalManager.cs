@@ -269,6 +269,14 @@ public class GoalManager
                     return new ChecklistGoal(parts[0], parts[1], checklistPoints, target, bonus, amountCompleted);
                 }
                 break;
+
+            case "NegativeGoal":
+                if (parts.Length >= 3 &&
+                    int.TryParse(parts[2], out int negativePoints))
+                {
+                    return new NegativeGoal(parts[0], parts[1], negativePoints);
+                }
+                break;
         }
 
         return null;
